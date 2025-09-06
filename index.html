@@ -1,158 +1,247 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Labirinto da Esperança 💛</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #fffde7;
-      text-align: center;
-      margin: 0;
-    }
-
-    h1 {
-      background: #ffeb3b;
-      padding: 15px;
-      margin: 0;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-
-    #maze {
-      display: grid;
-      grid-template-columns: repeat(10, 40px);
-      grid-template-rows: repeat(10, 40px);
-      gap: 2px;
-      justify-content: center;
-      margin: 30px auto;
-    }
-
-    .cell {
-      width: 60px;
-      height: 60px;
-      background: #fafafa;
-      border: 1px solid #ccc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 10px;
-      text-align: center;
-      padding: 2px;
-    }
-
-    .wall {
-      background: #fdd835;
-    }
-
-   .player {
-      background-image: url("assets/player.png");
-      width: 40px;
-      height: 40px;
-      background-size: contain;     /* mantém proporção do sprite */
-      background-repeat: no-repeat; /* não repete */
-      background-position: center;  /* centraliza */
+<meta charset="UTF-8">
+<title>Labirinto da Esperança 💛</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background: #fffde7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-    #messageBox {
-      margin-top: 20px;
-      font-size: 18px;
-      min-height: 40px;
-      color: #333;
-    }
+  h1 {
+    background: #ffeb3b;
+    padding: 10px 20px;
+    margin: 0;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    flex: 0 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-    button {
-      margin: 5px;
-      padding: 10px 20px;
-      border: none;
-      background: #fdd835;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #fbc02d;
-    }
-  </style>
+  #titleText {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  #messageBox {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  #mazeContainer {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    overflow: hidden;
+  }
+
+  #maze {
+    display: grid;
+    gap: -5px;
+  }
+
+  .cell {
+    background: #fafafa;
+    border: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .wall {
+    background: #fdd835;
+  }
+
+  .player {
+    background-image: url("assets/player.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .controls {
+    text-align: center;
+    margin: 5px 0 15px 0;
+    flex: 0 0 auto;
+  }
+
+  button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    background: #fdd835;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #fbc02d;
+  }
+
+  @media (max-width: 768px) {
+    #titleText { font-size: 20px; }
+    #messageBox { font-size: 16px; }
+  }
+</style>
 </head>
 <body>
-  <h1>💛 Labirinto da Esperança</h1>
+
+<h1>
+  <span id="titleText">💛 Labirinto da Esperança</span>
+  <span id="messageBox">✨ Encontre a saída e lembre-se: você nunca está sozinho!</span>
+</h1>
+
+<div id="mazeContainer">
   <div id="maze"></div>
-  <div>
-    <button onclick="move('up')">⬆️</button><br>
-    <button onclick="move('left')">⬅️</button>
-    <button onclick="move('down')">⬇️</button>
-    <button onclick="move('right')">➡️</button>
-  </div>
-  <div id="messageBox"></div>
+</div>
 
-  <script>
-    const mazeElement = document.getElementById("maze");
-    const messageBox = document.getElementById("messageBox");
+<div class="controls">
+  <button onclick="move('up')">⬆️</button><br>
+  <button onclick="move('left')">⬅️</button>
+  <button onclick="move('down')">⬇️</button>
+  <button onclick="move('right')">➡️</button>
+</div>
 
-    const maze = [
-      "##########",
-      "#   M    #",
-      "# ###### #",
-      "#   M    #",
-      "### ######",
-      "#   M    #",
-      "# ###### #",
-      "#   M   E#",
-      "##########",
-      "##########"
-    ];
+<script>
+const mazeElement = document.getElementById("maze");
+const messageBox = document.getElementById("messageBox");
 
-    const messages = {
-      "1,4": "Você é mais forte do que imagina 🌟",
-      "3,4": "Cada passo é uma vitória 💪",
-      "5,4": "Sempre há alguém disposto a ouvir você 🤝",
-      "7,4": "A sua vida tem muito valor 💛"
-    };
+const maze = [
+  "###########E########",
+  "#     #       #  M #",
+  "# ### # ####### ## #",
+  "# #   #  M  # # #  #",
+  "# # ####### # # # ##",
+  "# # M     # #M# #  #",
+  "# ####### # # # ####",
+  "#   M   # #   #    #",
+  "##### # # ### # ####",
+  "#   # # #     # M  #",
+  "# # # # ####### ## #",
+  "# #   #  M    # #M #",
+  "# ####### ### # ####",
+  "#  M    # #   #    #",
+  "# ##### # # ###### #",
+  "# M   # # #  M   # #",
+  "### # # # ###### #M#",
+  "#   #  M#  M   # # #",
+  "# ########### ## # #",
+  "#P       M     #   #",
+  "####################"
+];
 
-    let playerPos = { x: 1, y: 1 };
+function mensagensAleatorias() {
+  const frases = [
+    "🌟 Você é mais forte do que imagina!",
+    "💪 Cada passo é uma vitória.",
+    "🤝 Sempre há alguém disposto a ouvir você.",
+    "💛 A sua vida tem muito valor."
+  ];
+  return frases[Math.floor(Math.random() * frases.length)];
+}
 
-    function drawMaze() {
-      mazeElement.innerHTML = "";
-      for (let y = 0; y < maze.length; y++) {
-        for (let x = 0; x < maze[y].length; x++) {
-          const cell = document.createElement("div");
-          cell.classList.add("cell");
+// Encontrar posição inicial do jogador (P)
+let playerPos = { x: 1, y: 1 };
+for (let y = 0; y < maze.length; y++) {
+  for (let x = 0; x < maze[y].length; x++) {
+    if (maze[y][x] === "P") playerPos = { x, y };
+  }
+}
 
-          if (maze[y][x] === "#") cell.classList.add("wall");
-          if (playerPos.x === x && playerPos.y === y) cell.classList.add("player");
+// Ajusta o tamanho das células conforme a tela
+function ajustarTamanhoCelas() {
+  const containerHeight = window.innerHeight 
+    - document.querySelector("h1").offsetHeight
+    - document.querySelector(".controls").offsetHeight
+    - 20;
+  const containerWidth = window.innerWidth * 0.35;
+  const cellSize = Math.floor(Math.min(containerHeight / maze.length, containerWidth / maze[0].length));
+  mazeElement.style.gridTemplateColumns = `repeat(${maze[0].length}, ${cellSize}px)`;
+  document.querySelectorAll(".cell").forEach(cell => {
+    cell.style.width = `${cellSize}px`;
+    cell.style.height = `${cellSize}px`;
+  });
+}
 
-          mazeElement.appendChild(cell);
-        }
-      }
+// Desenha o labirinto
+function drawMaze() {
+  mazeElement.innerHTML = "";
+  for (let y = 0; y < maze.length; y++) {
+    for (let x = 0; x < maze[y].length; x++) {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+      if (maze[y][x] === "#") cell.classList.add("wall");
+      if (playerPos.x === x && playerPos.y === y) cell.classList.add("player");
+      mazeElement.appendChild(cell);
     }
+  }
+  ajustarTamanhoCelas();
+}
 
-    function move(dir) {
-      let newX = playerPos.x;
-      let newY = playerPos.y;
+// Atualiza a mensagem
+function checkMessage() {
+  if (maze[playerPos.y][playerPos.x] === "M") {
+    messageBox.innerText = mensagensAleatorias();
+  } else if (maze[playerPos.y][playerPos.x] === "E") {
+    messageBox.innerText = "🌻 Você chegou ao fim! Nunca esqueça: você não está sozinho.";
+  } else {
+    messageBox.innerText = "✨ Encontre a saída e lembre-se: você nunca está sozinho!";
+  }
+}
 
-      if (dir === "up") newY--;
-      if (dir === "down") newY++;
-      if (dir === "left") newX--;
-      if (dir === "right") newX++;
-
-      if (maze[newY][newX] !== "#") {
-        playerPos = { x: newX, y: newY };
-        checkMessage();
-        drawMaze();
-      }
-    }
-
-    function checkMessage() {
-      const key = `${playerPos.y},${playerPos.x}`;
-      if (messages[key]) {
-        messageBox.innerText = messages[key];
-      } else if (maze[playerPos.y][playerPos.x] === "E") {
-        messageBox.innerText = "🌻 Você chegou ao fim! Nunca esqueça: você não está sozinho.";
-      } else {
-        messageBox.innerText = "";
-      }
-    }
-
+// Movimentação
+function move(dir) {
+  let newX = playerPos.x;
+  let newY = playerPos.y;
+  if (dir === "up") newY--;
+  if (dir === "down") newY++;
+  if (dir === "left") newX--;
+  if (dir === "right") newX++;
+  if (maze[newY][newX] !== "#") {
+    playerPos = { x: newX, y: newY };
     drawMaze();
-  </script>
+    checkMessage();
+  }
+}
+
+// Teclado
+document.addEventListener("keydown", (event) => {
+  switch (event.key) {
+    case "ArrowUp":
+    case "w":
+    case "W": move("up"); break;
+    case "ArrowDown":
+    case "s":
+    case "S": move("down"); break;
+    case "ArrowLeft":
+    case "a":
+    case "A": move("left"); break;
+    case "ArrowRight":
+    case "d":
+    case "D": move("right"); break;
+  }
+});
+
+// Ajusta as células ao redimensionar a janela
+window.addEventListener("resize", ajustarTamanhoCelas);
+
+// Primeira renderização
+drawMaze();
+checkMessage();
+</script>
 </body>
 </html>
