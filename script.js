@@ -49,7 +49,7 @@ function ajustarTamanhoCelas() {
     - document.querySelector("h1").offsetHeight
     - document.querySelector(".controls").offsetHeight
     - 20;
-  const containerWidth = window.innerWidth * 0.9;
+  const containerWidth = window.innerWidth * 0.7;
   const cellSize = Math.floor(Math.min(containerHeight / maze.length, containerWidth / maze[0].length));
   mazeElement.style.gridTemplateColumns = `repeat(${maze[0].length}, ${cellSize}px)`;
   document.querySelectorAll(".cell").forEach(cell => {

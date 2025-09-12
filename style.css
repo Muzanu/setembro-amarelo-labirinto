@@ -35,18 +35,27 @@ h1 {
   color: #333;
 }
 
+#container{
+  width: 90%;
+  height: 90%;
+  padding: 10px;
+
+}
+
 #mazeContainer {
   flex: 1 1 auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
   overflow: hidden;
+  
 }
 
 #maze {
   display: grid;
   gap: 0px;
+  max-width: 90%;
+  max-height: 90%;
 }
 
 .cell {
@@ -68,35 +77,36 @@ h1 {
   background-position: center;
 }
 
+button:hover {
+  background: #fbc02d;
+}
+
 .controls {
   text-align: center;
   margin: 5px 0 15px 0;
   flex: 0 0 auto;
 }
 
+/* Botões padrão (PC) - escondidos */
 button {
+  display: none; /* não aparece no PC */
   margin: 5px;
-  padding: 10px 15px;
+  padding: 20px 20px;
   border: none;
   background: #fdd835;
   border-radius: 6px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #fbc02d;
-}
-
+/* Mobile */
 @media (max-width: 768px) {
-  #titleText { font-size: 20px; }
-  #messageBox { font-size: 16px; }
-  button{  
-    margin: 5px;
-    padding: 25px 25px;
-    border: none;
-    background: #fdd835;
-    border-radius: 6px;
-    cursor: pointer;
+  .controls {
+    display: block; /* mostra a div no mobile */
+  }
 
+  button {
+    display: inline-block; /* aparece no mobile */
+    padding: 30px 35px;     /* botões maiores no celular */
+    font-size: 18px;        /* texto maior */
   }
 }
