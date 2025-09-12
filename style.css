@@ -71,7 +71,7 @@ h1 {
 }
 
 .player {
-  background-image: url("assets/player.png");
+  background-color: #30c70a;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
